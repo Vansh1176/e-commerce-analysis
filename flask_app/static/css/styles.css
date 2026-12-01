@@ -1,0 +1,281 @@
+:root {
+  --bg-color: #121418;
+  --card-bg: #1A1D24;
+  --input-bg: #14161B;
+  --border-color: #282C36;
+  --text-main: #FFFFFF;
+  --text-sub: #8E95A5;
+  --gold-primary: #D4A347;
+  --gold-gradient: linear-gradient(180deg, #E2B354 0%, #B8832A 100%);
+  --gold-glow: rgba(212, 163, 71, 0.25);
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-color);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 2.5rem 5rem;
+}
+
+/* Header Elements */
+/* ==============================================================================
+   CENTERED & ATTRACTIVE HEADER STYLING
+   ============================================================================== */
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Glowing Pulse Pill Top Badge */
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 163, 71, 0.08);
+  border: 1px solid rgba(212, 163, 71, 0.22);
+  color: #D4A347;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 0 15px rgba(212, 163, 71, 0.1);
+}
+
+/* Green Live Dot Indicator */
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulseGlow 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+/* Main Title with Gradient Effect */
+.header-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.header-title .logo-icon {
+  color: #D4A347;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px rgba(212, 163, 71, 0.4));
+}
+
+/* ML Valuation Badge */
+.highlight-badge {
+  background: linear-gradient(135deg, rgba(212, 163, 71, 0.25) 0%, rgba(212, 163, 71, 0.05) 100%);
+  border: 1px solid rgba(212, 163, 71, 0.35);
+  color: #F3E5C8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+/* Subtitle Styling */
+.subtitle {
+  color: #94A3B8;
+  font-size: 0.98rem;
+  font-weight: 500;
+  max-width: 520px;
+  line-height: 1.5;
+  margin: 0 auto;
+}
+
+/* Grid Layout */
+.main-container {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
+.card-subtitle { color: var(--text-sub); font-size: 0.85rem; margin-bottom: 1.8rem; }
+
+/* Input Styles */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.7rem; font-weight: 800;
+  color: var(--text-sub);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.custom-input {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem; font-weight: 600;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  background: var(--gold-gradient);
+  border: none;
+  border-radius: 10px;
+  color: #121418;
+  font-weight: 800; font-size: 0.95rem;
+  padding: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--gold-glow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(212, 163, 71, 0.4);
+}
+
+/* Right Result Card Animation & Layout */
+.result-card {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.result-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-card.pulse-glow {
+  box-shadow: 0 0 35px rgba(212, 163, 71, 0.2);
+}
+
+.target-label {
+  font-size: 0.7rem; font-weight: 800;
+  color: var(--gold-primary);
+  letter-spacing: 0.08em; margin-bottom: 0.4rem;
+}
+
+.price-display {
+  font-family: var(--font-mono);
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.range-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem; color: var(--text-sub);
+}
+
+.divider { height: 1px; background-color: var(--border-color); margin: 1.5rem 0; }
+
+.specs-summary { display: flex; flex-direction: column; gap: 0.8rem; }
+.summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.summary-row span { color: var(--text-sub); }
+.summary-row strong { color: var(--text-main); font-weight: 600; }
+
+.footer-note {
+  text-align: center; color: #4A505E; font-size: 0.78rem; margin-top: 3rem;
+}
+
+/* ==============================================================================
+   INTERACTIVE SPEEDOMETER LOADER OVERLAY
+   ============================================================================== */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(18, 20, 24, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 999;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.loading-overlay.active {
+  opacity: 1; pointer-events: auto;
+}
+
+.loader-content { text-align: center; }
+
+.speedometer-container { width: 140px; margin: 0 auto 1rem auto; }
+.speedometer-svg { width: 100%; overflow: visible; }
+
+.gauge-needle {
+  transform-origin: 50px 50px;
+  transform: rotate(-135deg);
+  transition: transform 0.1s linear;
+}
+
+.loading-overlay.active .gauge-needle {
+  animation: sweepNeedle 1.8s infinite ease-in-out;
+}
+
+.loading-overlay.active .active-arc {
+  animation: sweepArc 1.8s infinite ease-in-out;
+}
+
+@keyframes sweepNeedle {
+  0% { transform: rotate(-135deg); }
+  50% { transform: rotate(45deg); }
+  100% { transform: rotate(-135deg); }
+}
+
+@keyframes sweepArc {
+  0% { stroke-dashoffset: 126; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 126; }
+}
+
+.loader-status {
+  font-size: 0.9rem; font-weight: 600; color: var(--gold-primary);
+  letter-spacing: 0.02em; min-height: 1.5rem;
+}

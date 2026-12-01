@@ -1,0 +1,286 @@
+NEWSPULSE AI : AUTOMATED NEWS 
+CATEGORIZATION AND  SUMMARIZATION 
+REPORT 
+ 
+SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENT FOR 
+Four Weeks Training 
+at 
+Guru Nanak Dev Engineering College, Ludhiana 
+( From 30 June 2026  to  27 July 2026) 
+SUBMITTED BY 
+Sukhdeep Kaur 
+College Roll No.: 2415282 
+University Roll No.: 2435185 
+ 
+Department of Computer Science and Engineering 
+GURU NANAK DEV ENGINEERING COLLEGE 
+LUDHIANA, INDIA 
+
+NEWSPULSE AI : AUTOMATED NEWS 
+CATEGORIZATION AND  SUMMARIZATION 
+REPORT 
+ 
+SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENT FOR 
+Four Weeks Training 
+at 
+Guru Nanak Dev Engineering College, Ludhiana 
+( From 30 June 2026  to  27 July 2026) 
+ 
+ 
+ 
+SUBMITTED BY 
+Sukhdeep Kaur 
+College Roll No.: 2415282 
+University Roll No.: 2435185 
+ 
+ 
+Department of Computer Science and Engineering 
+GURU NANAK DEV ENGINEERING COLLEGE 
+LUDHIANA, INDIA 
+i 
+CERTIFICATE BY COMPANY / INDUSTRY / INSTITUTE 
+ 
+ 
+
+ii 
+CANDIDATE'S DECLARATION 
+I hereby certify that the work which is being presented in the training report entitled 
+"NewsPulse AI - Automated News Categorization and Summarization Dashboard" in partial 
+fulfilment of the requirements for the award of the degree of Bachelor of Technology in Com-
+puter Science and Engineering, submitted in the Department of Computer Science and Engi-
+neering at Guru Nanak Dev Engineering College, Ludhiana, is an authentic record of my own 
+work carried out during the Four Weeks Institutional Training Programme on "Next-Gen Data 
+Exploration with ML and Generative AI" (30 June 2026 to 27 July 2026) under the supervision 
+of Dr. Sita Rani and Prof. Kajal Chugh. 
+The matter embodied in this report has not been submitted by me for the award of any other 
+degree or diploma of this or any other University/Institution. 
+ 
+Date: _______________ Signature of the Candidate 
+Place: Ludhiana (Sukhdeep Kaur) 
+ College Roll No.: 2415282 | Univ. Roll No.: 2435185 
+iii 
+ABSTRACT 
+The rapid proliferation of digital news portals generates severe information overload for editors 
+and content aggregators who must classify and digest thousands of unstructured articles daily. 
+Manual editorial tagging is slow and inconsistent, while exclusive reliance on cloud Large 
+Language Model APIs introduces latency, recurring cost, and data-privacy concerns. 
+This report presents NewsPulse AI ("The News Desk"), an end-to-end, locally executed Natural 
+Language Processing system for automated news categorisation and summarisation, developed 
+during the "Next-Gen Data Exploration with ML and Generative AI" training programme (30 
+June 2026 to 27 July 2026) at Guru Nanak Dev Engineering College (GNDEC), Ludhiana, un-
+der the supervision of Dr. Sita Rani and Prof. Kajal Chugh. 
+Starting from 209,527 raw HuffPost records across 42 categories [1], data_prep.py produces a 
+balanced cleaned dataset (data/clean.csv) of 140,392 rows across 21 categories. Text is repre-
+sented using a FeatureUnion of word n-grams (1,2) and character n-grams (3,5) yielding 
+447,762 TF-IDF dimensions [2]. A 3-fold CalibratedClassifierCV wrapping LinearSVC 
+(C=0.5, class_weight='balanced') achieves 74.41% accuracy and 0.7046 macro F1-score on 
+21,059 held-out test articles [2], [5]. 
+A hybrid summariser (summarizer.py) attempts neural abstractive generation via facebook/bart-
+large-cnn with 600-word chunking [4], falling back to graph-based extractive TextRank (su-
+my/nltk) when deep-learning libraries are absent [3], [7], [8]. The Flask server (server.py) ex-
+poses POST /api/predict and serves a responsive broadsheet web interface (tem-
+plates/index.html) with Day and Late Night themes, performing all inference locally without 
+transmitting article text to any external service [6]. 
+iv 
+ACKNOWLEDGEMENT 
+I am highly grateful to Dr. Sehijpal Singh, Principal, Guru Nanak Dev Engineering College 
+(GNDEC), Ludhiana, for providing this training opportunity. 
+I would like to express sincere gratitude to Dr. Kiran Jyoti, Professor and Head, Department of 
+Computer Science and Engineering, GNDEC Ludhiana, for her constant encouragement and 
+guidance throughout the training. 
+I am deeply thankful to my supervisors Dr. Sita Rani and Prof. Kajal Chugh for their expert 
+technical mentorship, structured guidance, and unwavering support during the development of 
+the NewsPulse AI project. 
+I express gratitude to all faculty members of the Department of Computer Science and Engi-
+neering, GNDEC, for their intellectual support and encouragement throughout the training pe-
+riod. 
+Finally, I extend my sincere thanks to all those who directly or indirectly contributed to this 
+work and made my stay at Ludhiana both productive and memorable. 
+Sukhdeep Kaur 
+ 
+v 
+ABOUT THE ORGANISATION / INSTITUTE 
+Guru Nanak Dev Engineering College (GNDEC), established in 1956 and situated at Gill Park, 
+Gill Road, Ludhiana – 141006 (Punjab) India, is an Autonomous Institution affiliated to I.K. 
+Gujral Punjab Technical University (IKG PTU), Kapurthala. The college is NAAC 'A' Grade 
+accredited, ISO 9001-2015 certified, and accredited by TCS and IEI. It is recognised under 
+Section 2(f) and 12(B) of the UGC Act 1956. 
+The Department of Computer Science and Engineering at GNDEC offers B.Tech, M.Tech, and 
+Ph.D. programmes, with active research in Artificial Intelligence, Machine Learning, Natural 
+Language Processing, Cyber Security, IoT, and Cloud Computing. The department is well-
+equipped with dedicated computing laboratories, GPU workstations, and open-source software 
+environments supporting advanced project-based learning. 
+The "Next-Gen Data Exploration with ML and Generative AI" institutional training pro-
+gramme, conducted from 30 June 2026 to 27 July 2026 (four weeks, offline), was designed to 
+equip B.Tech students with hands-on skills in modern data science workflows, supervised ma-
+chine learning, NLP techniques, and practical deployment of AI-powered web applications. 
+The training was coordinated by Dr. Sita Rani and Prof. Kajal Chugh, Department of CSE, 
+GNDEC. The programme covered exploratory data analysis, feature engineering, classical ML 
+and NLP algorithms, text summarisation methods, and Flask-based web deployment — all 
+forming the foundation of the NewsPulse AI project documented in this report. 
+vi 
+LIST OF FIGURES 
+Fig. No. Description Page No. 
+1.1 End-to-End NewsPulse AI Pipeline Overview 2 
+2.1 Iterative and Incremental Development Model 9 
+3.1 Context-Level Data Flow Diagram (Level-0 DFD) 12 
+3.2 Detailed System Data Flow Diagram (Level-1 DFD) 13 
+3.3 Hybrid Summarisation Decision Flowchart (summarizer.py) 14 
+3.4 Development Methodology of NewsPulse AI 16 
+4.1 4-Week Training Project Schedule (30 June 2026 to 27 July 2026) 24 
+5.1 Day Edition UI for news classification and summarization 28 
+5.2 Late-Night (Dark) Edition UI with full feature parity. 29 
+5.3 News Article Input Interface 29 
+5.4 News Classification and Summarisation Output 30 
+5.5 Live API Prediction Response in JSON Format 30 
+ 
+vii 
+LIST OF TABLES 
+Table No. Description Page No. 
+2.1 Hardware and Software Specification Requirements 7 
+3.1 Category Merge and Exclusion Mapping (data_prep.py) 11 
+3.2 Data Dictionary: Dataset Files and Serialised Model Artefacts 15 
+4.1 
+Implementation Technology Stack and Verified Package Ver-
+sions 
+22 
+4.2 System Test Plan and Observed Verification Results 25 
+5.1 
+Cleaned Dataset Class Distribution – 21 Categories (da-
+ta/clean.csv) 
+31 
+5.2 
+Held-Out Test Set Evaluation Metrics (mod-
+els/confusion_matrix.csv) 
+31 
+5.3 Top 10 Most Frequently Confused Category Pairs on Test Set 32 
+A.1 Project Workspace Scripts, Templates, and Serialised Artefacts 37 
+ 
+viii 
+DEFINITIONS, ACRONYMS AND ABBREVIATIONS 
+Term / Acronym Full Form / Definition 
+API Application Programming Interface 
+BART Bidirectional and Auto-Regressive Transformers 
+CLI Command-Line Interface 
+CNN Cable News Network (fine-tuning corpus of bart-large-cnn) 
+CSV Comma-Separated Values 
+DFD Data Flow Diagram 
+F1-Score Harmonic mean of Precision and Recall 
+HTTP / REST Hypertext Transfer Protocol / Representational State Transfer 
+JSONL JSON Lines (one JSON object per line) 
+LinearSVC Linear Support Vector Classifier (scikit-learn) 
+NLP / NLTK Natural Language Processing / Natural Language Toolkit 
+PO / PSO Programme Outcome / Programme-Specific Outcome 
+SDLC / SRS Software Development Life Cycle / Software Requirement Specification 
+SDG Sustainable Development Goal (United Nations) 
+TF-IDF Term Frequency–Inverse Document Frequency 
+VS Code Visual Studio Code (IDE) 
+ 
+ 
+ix 
+TABLE OF CONTENTS 
+Title Page  
+Certificate by Company/Industry/Institute i 
+Candidate’s Declaration ii 
+Abstract iii 
+Acknowledgement iv 
+About the Company/ Industry / Institute v 
+List of Figures vi 
+List of Tables vii 
+Definitions, Acronyms and Abbreviations viii 
+Table of Contents xi 
+Chapter 1: Introduction .......................................................................................................... 1-5 
+1.1 Introduction to Organisation ............................................................................................. 1 
+1.2 Introduction to Project .................................................................................................... 1-2 
+1.3 Project Category ................................................................................................................ 3 
+1.4 Objectives .......................................................................................................................... 3 
+1.5 Problem Formulation ..................................................................................................... 3-4 
+1.6 Identification / Recognition of Need ................................................................................. 4 
+1.7 Existing System .............................................................................................................. 4-5 
+1.8 Proposed System ............................................................................................................... 5 
+1.9 Unique Features of the System ......................................................................................... 5 
+x 
+Chapter 2: Requirement Analysis and System Specification .............................................. 6-9 
+2.1 Feasibility Study................................................................................................................ 6 
+2.1.1 Technical Feasibility ................................................................................................ 6 
+2.1.2 Economical Feasibility ............................................................................................. 6 
+2.1.3 Operational Feasibility ............................................................................................. 6 
+2.2 Software Requirement Specification (SRS) Document ................................................. 6-8 
+2.3 Validation .......................................................................................................................... 8 
+2.4 Expected Hurdles .............................................................................................................. 8 
+2.5 SDLC Model to be Used ................................................................................................... 9 
+Chapter 3: System Design ................................................................................................... 10-21 
+3.1 Design Approach .................................................................................................................. 10 
+3.2 Detail Design .............................................................................................................. 10-12 
+3.3 System Design Using Structured Analysis and Design Tools ................................... 12-14 
+3.4 User Interface Design ................................................................................................. 14-15 
+3.5 Database Design .............................................................................................................. 15 
+3.6 Methodology .............................................................................................................. 15-21 
+Chapter 4: Implementation, Testing and Maintenance ................................................... 22-26 
+4.1 Introduction to Languages, IDEs, Tools and Technologies ....................................... 22-23 
+4.2 Coding Standards of Language Used .............................................................................. 23 
+4.3 Project Scheduling ..................................................................................................... 23-24 
+4.4 Testing Techniques and Test Plans ............................................................................ 24-26 
+4.4.1 Maintenance Aspects .............................................................................................. 26 
+Chapter 5: Results and Discussions ................................................................................... 27-33 
+5.1 User Interface Representation .................................................................................... 27-28 
+5.1.1 Brief Description of Various Modules .............................................................. 27-28 
+xi 
+5.2 Snapshots of System with Brief Detail of Each ......................................................... 28-30 
+5.3 Back Ends Representation .......................................................................................... 31-33 
+5.3.1 Dataset Distribution and Evaluation Results ..................................................... 31-32 
+5.3.2 Discussion of Engineering Findings .................................................................. 32-33 
+Chapter 6: Conclusion and Future Scope.......................................................................... 34-35 
+6.1 Conclusion....................................................................................................................... 34 
+6.2 Future Scope............................................................................................................... 34-35 
+References / Bibliography ........................................................................................................ 36 
+Appendix ............................................................................................................................... 37-39 
+A.1 Project File Inventory and Architecture Overview ........................................................ 37 
+A.2 Standard Environment Setup and Execution Commands .............................................. 38 
+A.3 Core Flask Inference API Implementation (server.py)………………………...…..38-39 
+1 
+ 
+CHAPTER 1: INTRODUCTION 
+1.1 Introduction to Organisation 
+Guru Nanak Dev Engineering College (GNDEC), established in 1956, is a premier autonomous 
+engineering institution located at Gill Park, Gill Road, Ludhiana – 141006 (Punjab) India. Af-
+filiated to I.K. Gujral Punjab Technical University (IKG PTU) and accredited with NAAC 'A' 
+Grade, ISO 9001-2015, and TCS recognition, GNDEC offers undergraduate B.Tech, postgrad-
+uate M.Tech, and doctoral Ph.D. programmes across multiple engineering and technology dis-
+ciplines. 
+The Department of Computer Science and Engineering at GNDEC has consistently promoted 
+applied research and industry-linked education in Artificial Intelligence, Machine Learning, 
+Natural Language Processing, Cloud Computing, Cyber Security, and Internet of Things. The 
+department is equipped with modern computing laboratories and open-source software ecosys-
+tems that support practical, project-based learning aligned with real-world engineering prob-
+lems.  
+The institutional training programme "Next-Gen Data Exploration with ML and Generative AI" 
+(S.No. 14, 30 June 2026 to 27 July 2026) was conducted offline at GNDEC under the coordina-
+tion of Dr. Sita Rani and Prof. Kajal Chugh, covering data science, ML, NLP, and AI-based 
+web deployment workflows that form the technical foundation of this project 
+1.2 Introduction to Project 
+NewsPulse AI ("The News Desk") is an end-to-end, locally executed Natural Language Pro-
+cessing system for automated news article categorisation and summarisation. Built in Python 
+3.14.6, the application integrates raw dataset preprocessing (data_prep.py), supervised ML  
+2 
+ 
+training (train_classifier.py), hybrid text summarisation (summarizer.py), CLI inference (pre-
+dict.py), and an interactive Flask web application (server.py and templates/index.html). 
+ 
+Figure 1.1: End-to-End NewsPulse AI Pipeline Overview 
+From the point of view of the user, the working of NewsPulse AI is very simple. The user 
+opens the web page in a browser, pastes the text of a news article or uploads it as a text file, 
+selects how many sentences the summary should contain, and presses the button. Within a short 
+time the page shows the category in which the article is most likely to belong, the probability of 
+the other likely categories, and a short summary of the article. 
+Behind this simple interface, the system performs a series of steps. The text is cleaned and con-
+verted into numerical features, the trained classifier calculates the probability of every category, 
+and the summarisation module selects or generates the most important sentences. All these 
+steps are carried out on the local computer, so the article is never sent to any outside service. 
+The following sections describe the objectives, the need and the design of the system in detail. 
+1.3 Project Category 
+Application / System Development with Applied Machine Learning and Natural Language 
+Processing (NLP). Specifically: a locally hosted, privacy-preserving web-based text analytics 
+system. The system combines supervised learning for news classification with summarisation 
+to convert unstructured news text into organised and concise information. It integrates TF-IDF-
+based feature extraction, machine learning classification, and hybrid text summarisation tech-

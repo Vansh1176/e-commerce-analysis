@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceIQ — Vehicle Valuation Console</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+  <!-- Loading Overlay with SVG Speedometer -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loader-content">
+      <div class="speedometer-container">
+        <svg viewBox="0 0 100 60" class="speedometer-svg">
+          <!-- Outer Arch Track -->
+          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#262A33" stroke-width="6" stroke-linecap="round"/>
+          <!-- Active Arc Glow -->
+          <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126" class="active-arc"/>
+          <!-- Needle -->
+          <line x1="50" y1="50" x2="20" y2="50" stroke="#E2B354" stroke-width="3" stroke-linecap="round" class="gauge-needle"/>
+          <!-- Center Pivot -->
+          <circle cx="50" cy="50" r="5" fill="#E2B354"/>
+          
+          <defs>
+            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#C8933A" />
+              <stop offset="100%" stop-color="#F4E3C4" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="loader-status" id="loaderStatusText">Analyzing engine specs...</div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <!-- Centered & Attractive Header Section -->
+<div class="app-header">
+  <div class="header-badge">
+    <span class="pulse-dot"></span>
+    <span>ENTERPRISE AI ENGINE</span>
+  </div>
+  
+  <h1 class="header-title">
+    <span class="logo-icon">▲</span> PriceIQ
+    <span class="highlight-badge">ML VALUATION</span>
+  </h1>
+  
+  <p class="subtitle">
+    Enterprise vehicle valuation, powered by advanced machine learning
+  </p>
+</div>
+
+  <div class="main-container">
+    
+    <!-- Left: Specifications Form -->
+    <div class="card form-card">
+      <h2>Vehicle details</h2>
+      <p class="card-subtitle">Fill in the specifics below — every field feeds directly into the pricing model.</p>
+      
+      <form id="valuationForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="brand">BRAND</label>
+            <select id="brand" name="Brand" class="custom-input" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="model">MODEL</label>
+            <select id="model" name="Model" class="custom-input" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="year">YEAR</label>
+            <input type="number" id="year" name="Year" class="custom-input" value="2005" min="1990" max="2026" required>
+          </div>
+
+          <div class="form-group">
+            <label for="engine_size">ENGINE SIZE (L)</label>
+            <input type="number" step="0.1" id="engine_size" name="Engine_Size" class="custom-input" value="2.0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="fuel_type">FUEL TYPE</label>
+            <select id="fuel_type" name="Fuel_Type" class="custom-input" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="transmission">TRANSMISSION</label>
+            <select id="transmission" name="Transmission" class="custom-input" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="mileage">MILEAGE (KM)</label>
+            <input type="number" id="mileage" name="Mileage" class="custom-input" value="50000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="doors">DOORS</label>
+            <select id="doors" name="Doors" class="custom-input" required>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="owner_count">OWNER COUNT</label>
+            <select id="owner_count" name="Owner_Count" class="custom-input" required>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Estimate price</button>
+      </form>
+    </div>
+
+    <!-- Right: Valuation Output Display -->
+    <div class="card result-card" id="resultCard">
+      <div class="target-label">OPTIMAL TARGET PRICE</div>
+      <div class="price-display" id="priceDisplay">$0.00</div>
+      <div class="range-subtitle" id="rangeDisplay">Estimated range: --</div>
+
+      <div class="divider"></div>
+
+      <div class="specs-summary">
+        <div class="summary-row"><span>Vehicle</span><strong id="summaryVehicle">--</strong></div>
+        <div class="summary-row"><span>Mileage</span><strong id="summaryMileage">--</strong></div>
+        <div class="summary-row"><span>Engine</span><strong id="summaryEngine">--</strong></div>
+        <div class="summary-row"><span>Transmission</span><strong id="summaryTransmission">--</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">PriceIQ Valuation Engine — internal tooling, estimates only.</div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
